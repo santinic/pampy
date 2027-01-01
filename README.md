@@ -245,6 +245,7 @@ Types and Classes are matched via `instanceof(value, pattern)`.
 | Pattern Example | What it means | Matched Example |  Arguments Passed to function | NOT Matched Example |
 | --------------- | --------------| --------------- | ----------------------------- | ------------------ |
 | `"hello"` |  only the string `"hello"` matches | `"hello"` | nothing | any other value |
+| `b"hello"` | only the byte string `b"hello"` matches | `b"hello"` | nothing | `"hello"` |
 | `None` | only `None` | `None` | nothing | any other value |
 | `int` | Any integer | `42` | `42` | any other value |
 | `float` | Any float number | `2.35` | `2.35` | any other value |

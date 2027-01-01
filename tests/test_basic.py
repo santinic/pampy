@@ -22,6 +22,12 @@ class PampyBasicTests(unittest.TestCase):
         self.assertTrue(match_value_bool(False, False))
         self.assertFalse(match_value_bool(1, 3))
 
+    def test_match_bytes_literal(self):
+        self.assertEqual(match_value(b'\xff', b'\xff'), (True, []))
+        self.assertEqual(match_value(b'a', b'b'), (False, []))
+        self.assertEqual(match_value(b'a', 'a'), (False, []))
+        self.assertEqual(match_value(b'a', bytearray(b'a')), (False, []))
+
     def test_match_value_None(self):
         self.assertEqual(match_value(None, None), (True, []))
 

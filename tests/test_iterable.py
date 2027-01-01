@@ -18,6 +18,9 @@ class IterableTests(unittest.TestCase):
 
         self.assertEqual(self.mi([1, 2], [1]), (False, []))
 
+    def test_match_iterable_with_bytes(self):
+        self.assertEqual(self.mi([1, b'data', _], [1, b'data', 3]), (True, [3]))
+
     def test_match_iterable_with_a_value(self):
         self.assertEqual(self.mi([1, 2], 33), (False, []))
         self.assertEqual(self.mi(33, [1, 2]), (False, []))
