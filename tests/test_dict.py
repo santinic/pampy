@@ -8,6 +8,10 @@ class IterableTests(unittest.TestCase):
     def test_match_dict(self):
         self.assertEqual(match_dict({'a': _, 'b': 2}, {'a': 1, 'b': 2}), (True, [1]))
 
+    def test_match_bytes_key_and_value(self):
+        person = {b'name': 'John', b'surname': b'Doe', b'age': 42}
+        self.assertEqual(match(person, {b'surname': b'Doe', b'age': _}, lambda age: age), 42)
+
     def test_match_dict_ordering(self):
         for i in range(100):
             self.assertEqual(match_dict({'a': _, 'b': _}, {'a': 1, 'b': 2}), (True, [1, 2]))
