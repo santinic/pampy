@@ -87,9 +87,10 @@ def match_value(pattern, value) -> Tuple[bool, List]:
                              "nor a tuple of (boolean, list), but instead %s" %
                              (pattern, return_value))
     elif isinstance(pattern, RegexPattern):
-        rematch = pattern.search(value)
-        if rematch is not None:
-            return True, list(rematch.groups())
+        if isinstance(value, type(pattern.pattern)):
+            rematch = pattern.search(value)
+            if rematch is not None:
+                return True, list(rematch.groups())
     elif pattern is _:
         return True, [value]
     elif pattern is HEAD or pattern is TAIL:
